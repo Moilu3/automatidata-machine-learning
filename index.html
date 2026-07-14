@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automatidata Machine Learning Model | Mohammed Ali</title>
+    <meta
+      name="description"
+      content="Machine learning case study predicting generous NYC taxi tippers for the Automatidata project."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../case-study.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="nav-back" href="../../index.html#projects">back to portfolio</a>
+      <span class="nav-brand">// automatidata_ml_model</span>
+      <ul class="nav-links">
+        <li><a href="#method">method</a></li>
+        <li><a href="#performance">performance</a></li>
+        <li><a href="#insights">insights</a></li>
+        <li><a href="#files">files</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <p class="hero-eyebrow">// machine learning / google advanced data analytics</p>
+      <h1>Automatidata Machine Learning<br />Generous Tipper Prediction</h1>
+      <p class="hero-sub">
+        Building tree-based classification models to predict whether a NYC taxi rider will leave a generous tip of at
+        least 20%, while reframing the original non-tipper objective to reduce fairness risk for passengers.
+      </p>
+
+      <div class="stat-strip">
+        <div class="stat-card">
+          <div class="stat-label">champion model</div>
+          <div class="stat-value green">Random Forest</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">test F1</div>
+          <div class="stat-value green">0.723</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">test recall</div>
+          <div class="stat-value blue">0.779</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">test precision</div>
+          <div class="stat-value blue">0.675</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">test accuracy</div>
+          <div class="stat-value amber">0.687</div>
+        </div>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">Python</span>
+        <span class="tag">pandas</span>
+        <span class="tag">scikit-learn</span>
+        <span class="tag">Random Forest</span>
+        <span class="tag">XGBoost</span>
+        <span class="tag">GridSearchCV</span>
+        <span class="tag">classification</span>
+      </div>
+
+      <div class="actions">
+        <a class="button primary" href="automatidata-machine-learning.ipynb">download notebook</a>
+        <a class="button" href="executive-summary.pptx">executive summary</a>
+        <a class="button" href="2017_Yellow_Taxi_Trip_Data.csv">trip data</a>
+        <a class="button" href="nyc_preds_means.csv">engineered data</a>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="section" id="method">
+        <div class="section-header">
+          <span class="section-eyebrow">setup</span>
+          <h2>Machine Learning Design</h2>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-code">business_objective()</div>
+            <h3 class="card-title">Support driver earnings</h3>
+            <p class="card-body">
+              Automatidata was asked to help NYC TLC identify riders likely to tip generously, giving drivers a rough
+              indicator of tip potential.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-code">fairness_reframe()</div>
+            <h3 class="card-title">Avoid excluding non-tippers</h3>
+            <p class="card-body">
+              The original idea of predicting non-tippers could make taxi access harder for some riders. The target was
+              reframed to predict generous tippers instead.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-code">target = generous</div>
+            <h3 class="card-title">Binary classification target</h3>
+            <p class="card-body">
+              A rider was labeled generous when the tip percentage was at least 20% of the fare-related total.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-code">models()</div>
+            <h3 class="card-title">Tree-based classifiers</h3>
+            <p class="card-body">
+              Random forest and XGBoost classifiers were tuned with GridSearchCV, using F1 as the refit metric to
+              balance precision and recall.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="performance">
+        <div class="section-header">
+          <span class="section-eyebrow">results</span>
+          <h2>Model Performance</h2>
+        </div>
+        <table class="metric-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Precision</th>
+              <th>Recall</th>
+              <th>F1</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="model-name">Random Forest CV</td>
+              <td>0.675</td>
+              <td>0.757</td>
+              <td class="green">0.714</td>
+              <td>0.680</td>
+            </tr>
+            <tr class="highlight">
+              <td class="model-name">Random Forest test <span class="badge">champion</span></td>
+              <td class="blue">0.675</td>
+              <td class="blue">0.779</td>
+              <td class="green">0.723</td>
+              <td class="amber">0.687</td>
+            </tr>
+            <tr>
+              <td class="model-name">XGBoost CV</td>
+              <td>0.670</td>
+              <td>0.724</td>
+              <td>0.696</td>
+              <td>0.667</td>
+            </tr>
+            <tr>
+              <td class="model-name">XGBoost test</td>
+              <td>0.677</td>
+              <td>0.745</td>
+              <td>0.710</td>
+              <td>0.679</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">
+          The random forest model produced the best test F1 score. It is useful as a rough signal, but should not be
+          treated as a high-certainty decision tool for driver behavior.
+        </p>
+      </section>
+
+      <section class="section" id="insights">
+        <div class="section-header">
+          <span class="section-eyebrow">findings</span>
+          <h2>Key Insights</h2>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3 class="card-title">F1 was the right metric</h3>
+            <p class="card-body">
+              False positives and false negatives both matter, so F1 was chosen to balance precision and recall.
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Random forest beat XGBoost</h3>
+            <p class="card-body">
+              XGBoost was competitive, but the random forest had the strongest test F1 and recall in the executed
+              notebook.
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Important features need investigation</h3>
+            <p class="card-body">
+              VendorID, predicted fare, mean duration, and mean distance were identified as important predictors, but
+              their business meaning needs deeper analysis.
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Model use requires caution</h3>
+            <p class="card-body">
+              The model can inform analysis, but using it directly to influence passenger pickup decisions could create
+              unfair customer outcomes.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <span class="section-eyebrow">stakeholder output</span>
+          <h2>Recommendations</h2>
+        </div>
+        <div class="rec-list">
+          <div class="rec-item">
+            <span class="rec-num">01</span>
+            <p class="rec-text">
+              <strong>Use as a rough indicator only.</strong> The model should support exploration, not determine which
+              passengers receive service.
+            </p>
+          </div>
+          <div class="rec-item">
+            <span class="rec-num">02</span>
+            <p class="rec-text">
+              <strong>Collect richer data.</strong> Driver-level, rider-level, location context, and historical tipping
+              behavior could improve signal quality.
+            </p>
+          </div>
+          <div class="rec-item">
+            <span class="rec-num">03</span>
+            <p class="rec-text">
+              <strong>Investigate vendor differences.</strong> VendorID was highly important, so TLC should test whether
+              vendor systems, customer mix, or service patterns explain the effect.
+            </p>
+          </div>
+          <div class="rec-item">
+            <span class="rec-num">04</span>
+            <p class="rec-text">
+              <strong>Run a small pilot.</strong> Share predictions with a limited group of drivers and collect feedback
+              before considering wider deployment.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="files">
+        <div class="section-header">
+          <span class="section-eyebrow">deliverables</span>
+          <h2>Project Files</h2>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="automatidata-machine-learning.ipynb">notebook</a>
+          <a class="button" href="2017_Yellow_Taxi_Trip_Data.csv">trip csv</a>
+          <a class="button" href="nyc_preds_means.csv">engineered csv</a>
+          <a class="button" href="executive-summary.pptx">powerpoint</a>
+          <a class="button" href="README.md">readme</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span class="footer-left">Mohammed Ali / Statistical Data Analyst</span>
+      <div class="footer-links">
+        <a href="../../index.html">portfolio</a>
+        <a href="https://www.linkedin.com/in/mohammed-ali-84398b159/">linkedin</a>
+        <a href="https://github.com/Moilu3">github</a>
+      </div>
+    </footer>
+  </body>
+</html>
